@@ -9,12 +9,15 @@ function Signup() {
   const [password, setPassword] = useState('');
   const [notice, setNotice] = useState('');
   const navigate = useNavigate();
+  const API_URL = import.meta.env.DEV
+    ? 'http://localhost:4002'
+    : 'https://aichatbot-mern-jptb.onrender.com';
 
   async function handleSubmit(event) {
     event.preventDefault();
     setNotice('');
     try {
-      await axios.post('http://localhost:4002/auth/register', { name, email, password });
+      await axios.post(`${API_URL}/auth/register`, { name, email, password });
       navigate('/login', { state: { notice: 'Account created. Please sign in.' } });
     } catch (error) {
       setNotice(error.response?.data?.error ?? 'Could not create account. Please check the backend connection.');

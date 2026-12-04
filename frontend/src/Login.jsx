@@ -11,7 +11,9 @@ function Login() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const navigate = useNavigate();
 
-    const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4002";
+  const API_URL = import.meta.env.DEV
+    ? "http://localhost:4002"
+    : "https://aichatbot-mern-jptb.onrender.com";
 
   async function handleSubmit(event) {
     event.preventDefault();

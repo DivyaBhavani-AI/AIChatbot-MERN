@@ -11,7 +11,9 @@ function Bot() {
   const navigate = useNavigate();
 
 //const [darkMode, setDarkMode] = useState(true);
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4002";
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:4002"
+  : "https://aichatbot-mern-jptb.onrender.com";
 
 useEffect(() => {
   document.documentElement.classList.toggle("dark", darkMode);
@@ -26,7 +28,7 @@ useEffect(() => {
     setLoading(true);
 
     try {
-      const res = await axios.post("`${API_URL}/bot/v1/message`", {
+      const res = await axios.post(`${API_URL}/bot/v1/message`, {
         text: trimmed,
       });
 
